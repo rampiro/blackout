@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "Reports Preview",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "http.server", "8080", "--directory", "reports"],
+      "port": 8080
+    },
+    {
+      "name": "pytest watch",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "pytest", "tests/", "-v", "--tb=short", "--no-header"],
+      "port": 8081
+    }
+  ]
+}
