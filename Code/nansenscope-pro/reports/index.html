@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NansenScope Pro — Reports</title>
+  <style>
+    :root {
+      --bg:      #0d1117;
+      --surface: #161b22;
+      --border:  #30363d;
+      --cyan:    #00b4d8;
+      --green:   #06d6a0;
+      --red:     #e63946;
+      --yellow:  #ffd166;
+      --text:    #c9d1d9;
+      --muted:   #8b949e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      padding: 40px 24px;
+    }
+    header {
+      max-width: 900px;
+      margin: 0 auto 48px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .logo {
+      width: 48px; height: 48px;
+      background: linear-gradient(135deg, var(--cyan), var(--green));
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px;
+    }
+    h1 { font-size: 1.8rem; font-weight: 700; }
+    h1 span { color: var(--cyan); }
+    .subtitle { color: var(--muted); font-size: .9rem; margin-top: 2px; }
+
+    .grid {
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .card-title {
+      font-size: .75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 20px;
+      font-size: .75rem;
+      font-weight: 600;
+    }
+    .badge-green  { background: #06d6a01a; color: var(--green); border: 1px solid #06d6a044; }
+    .badge-yellow { background: #ffd1661a; color: var(--yellow); border: 1px solid #ffd16644; }
+    .badge-red    { background: #e639461a; color: var(--red);    border: 1px solid #e6394644; }
+    .badge-cyan   { background: #00b4d81a; color: var(--cyan);   border: 1px solid #00b4d844; }
+
+    .stat { font-size: 2rem; font-weight: 700; color: var(--cyan); }
+    .stat-label { font-size: .85rem; color: var(--muted); margin-top: 4px; }
+
+    .cmd-list { list-style: none; }
+    .cmd-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .cmd-list li:last-child { border-bottom: none; }
+    .cmd { font-family: 'Cascadia Code', 'Fira Code', monospace;
+           background: #0d1117; color: var(--cyan);
+           padding: 3px 8px; border-radius: 6px; font-size: .82rem;
+           white-space: nowrap; }
+    .cmd-desc { color: var(--muted); font-size: .85rem; padding-top: 2px; }
+
+    .test-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: .85rem;
+    }
+    .test-row:last-child { border-bottom: none; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; margin-right: 8px; flex-shrink: 0; }
+    .dot-green  { background: var(--green); }
+    .dot-red    { background: var(--red); }
+    .row-left { display: flex; align-items: center; }
+
+    .progress-bar {
+      background: var(--border);
+      border-radius: 4px;
+      height: 6px;
+      margin: 12px 0 4px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--cyan), var(--green));
+      border-radius: 4px;
+      width: 100%;
+      animation: fill 1s ease forwards;
+    }
+    @keyframes fill { from { width: 0 } to { width: 100% } }
+
+    footer {
+      max-width: 900px;
+      margin: 48px auto 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: .8rem;
+    }
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">🔭</div>
+  <div>
+    <h1>NansenScope <span>Pro</span></h1>
+    <div class="subtitle">Smart money intelligence platform · Reports Dashboard</div>
+  </div>
+</header>
+
+<div class="grid">
+
+  <!-- Test suite card -->
+  <div class="card">
+    <div class="card-title">Test Suite</div>
+    <div class="stat">32 / 32</div>
+    <div class="stat-label">tests passing <span class="badge badge-green">100%</span></div>
+    <div class="progress-bar"><div class="progress-fill"></div></div>
+    <div style="margin-top:16px">
+      <div class="test-row">
+        <span class="row-left"><span class="dot dot-green"></span>test_perps (9)</span>
+        <span class="badge badge-green">PASS</span>
+      </div>
+      <div class="test-row">
+        <span class="row-left"><span class="dot dot-green"></span>test_signals (17)</span>
+        <span class="badge badge-green">PASS</span>
+      </div>
+      <div class="test-row">
+        <span class="row-left"><span class="dot dot-green"></span>test_alerts (6)</span>
+        <span class="badge badge-green">PASS</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CLI commands card -->
+  <div class="card" style="grid-column: span 2;">
+    <div class="card-title">Comandos disponibles</div>
+    <ul class="cmd-list">
+      <li>
+        <span class="cmd">nsp scan</span>
+        <span class="cmd-desc">Escanea múltiples chains en busca de actividad smart money</span>
+      </li>
+      <li>
+        <span class="cmd">nsp signals</span>
+        <span class="cmd-desc">Detecta y rankea señales: netflows, DEX trades, acumulación, DCA, exit</span>
+      </li>
+      <li>
+        <span class="cmd">nsp profile 0x…</span>
+        <span class="cmd-desc">Perfil profundo de wallet: holdings, PnL, contrapartes</span>
+      </li>
+      <li>
+        <span class="cmd">nsp network 0x…</span>
+        <span class="cmd-desc">Expansión BFS del cluster de wallets → grafo HTML interactivo</span>
+      </li>
+      <li>
+        <span class="cmd">nsp perps BTC ETH</span>
+        <span class="cmd-desc">Hyperliquid: OI, ratio long/short, proximidad a liquidación</span>
+      </li>
+      <li>
+        <span class="cmd">nsp report --ai</span>
+        <span class="cmd-desc">Reporte completo + síntesis narrativa por Claude AI → aparece aquí</span>
+      </li>
+      <li>
+        <span class="cmd">nsp watch</span>
+        <span class="cmd-desc">Loop continuo con alertas en tiempo real vía Slack/Discord/Telegram</span>
+      </li>
+    </ul>
+  </div>
+
+  <!-- Stack card -->
+  <div class="card">
+    <div class="card-title">Tech Stack</div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px">
+      <span class="badge badge-cyan">Python 3.12</span>
+      <span class="badge badge-cyan">Pydantic v2</span>
+      <span class="badge badge-cyan">httpx async</span>
+      <span class="badge badge-green">Typer CLI</span>
+      <span class="badge badge-green">Rich</span>
+      <span class="badge badge-green">Plotly</span>
+      <span class="badge badge-yellow">Claude AI</span>
+      <span class="badge badge-yellow">Anthropic SDK</span>
+      <span class="badge badge-red">Nansen API</span>
+      <span class="badge badge-red">Hyperliquid</span>
+    </div>
+  </div>
+
+  <!-- Setup card -->
+  <div class="card">
+    <div class="card-title">Setup rápido</div>
+    <ul class="cmd-list">
+      <li>
+        <span class="cmd">cp .env.example .env</span>
+        <span class="cmd-desc">Copia la plantilla de variables</span>
+      </li>
+      <li>
+        <span class="cmd">NSP_NANSEN_API_KEY=…</span>
+        <span class="cmd-desc">Añade tu key de Nansen en .env</span>
+      </li>
+      <li>
+        <span class="cmd">nsp report --ai</span>
+        <span class="cmd-desc">Genera tu primer reporte aquí</span>
+      </li>
+    </ul>
+  </div>
+
+</div>
+
+<footer>
+  NansenScope Pro v1.0 · Nansen API + Claude AI · Los reportes generados aparecerán en este directorio
+</footer>
+
+</body>
+</html>
