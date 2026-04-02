@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "Nansen": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote",
+        "https://mcp.nansen.ai/ra/mcp/",
+        "--header",
+        "NANSEN-API-KEY:wlAd1WFvvcD95DWB6djioWzQfNKpDpAM",
+        "--allow-http"
+      ]
+    }
+  }
+}
